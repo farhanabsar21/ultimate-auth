@@ -41,9 +41,9 @@ function getErrorMessage(error: unknown): string {
     typeof error === "object" &&
     error !== null &&
     "response" in error &&
-    typeof (error as unknown).response?.data?.message === "string"
+    typeof (error as any).response?.data?.message === "string"
   ) {
-    return (error as unknown).response.data.message;
+    return (error as any).response.data.message;
   }
 
   if (error instanceof Error) {
