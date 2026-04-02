@@ -75,8 +75,9 @@ const userSchema = new Schema<IUser>(
 // Optional: hide passwordHash when converting to JSON
 userSchema.set("toJSON", {
   transform: (_doc, ret) => {
-    delete ret.passwordHash;
-    return ret;
+    const obj = ret as typeof ret & { passwordHash?: string };
+    const { passwordHash, ...sanitized } = obj;
+    return sanitized;
   },
 });
 
